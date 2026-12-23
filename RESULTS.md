@@ -82,6 +82,26 @@ gdbus call --session --dest io.github.hialuoy.RedmiGControl \
 - `screenshots/stats.png`：性能统计窗口
 - `screenshots/topbar.png`：顶部栏“极速”指示器
 
+## .deb / DKMS 安装验证
+
+- 构建命令：`sh scripts/build-deb.sh`；产物
+  `dist/redmi-g-2021-linux_0.1.0-1_amd64.deb`。
+- 包内提供预编译 Rust 二进制、系统级启动器/自启动、helper、通知服务、
+  系统配置和 DKMS 驱动源码；安装时不需要 Rust、GTK 开发包或 Python。
+- 在当前 Ubuntu 26.04 系统上实际安装验证：
+  - `dkms status` 显示 `bitland-mifs-wmi/0.1.0` 已为
+    `7.0.0-42-generic`、`7.0.0-43-generic`、`7.0.0-48-generic` 构建并安装；
+  - 当前内核模块已加载，`platform_profile` 和 PPD 都是 `performance`；
+  - `/usr/bin/redmi-g-control`、`/usr/bin/redmi-g-indicator` 已启动；
+  - `/etc/xdg/autostart` 系统级自启动、`/usr/lib/systemd/user` 通知服务和
+    `/etc/systemd/user/default.target.wants` 全局启用已就位；
+  - helper 路径为 `/usr/libexec/redmi-g-2021/redmi-profile-helper`，
+    Rust 核心同时兼容旧的 `/usr/local/libexec/redmi-profile-helper`。
+- 当前系统已从手工安装迁移到 .deb；原先的用户级 `~/.local/bin`、
+  `~/.config/autostart`、`~/.config/systemd/user` 和 `/usr/local` helper
+  已移除，Python 面板不在运行路径中。
+- 后续内核升级会由 DKMS 的 kernel postinst 钩子自动重建模块。
+
 ## 风扇转速
 
 - Windows 版小米 GCommandCenter 能读取风扇转速。

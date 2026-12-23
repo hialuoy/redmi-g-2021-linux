@@ -1,0 +1,16 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+set -e
+
+VERSION="@VERSION@"
+
+case "$1" in
+remove|purge)
+    modprobe -r bitland_mifs_wmi >/dev/null 2>&1 || true
+    dkms remove -m bitland-mifs-wmi -v "$VERSION" --all >/dev/null 2>&1 || true
+    depmod -a >/dev/null 2>&1 || true
+    udevadm control --reload-rules >/dev/null 2>&1 || true
+    modprobe redmi_wmi >/dev/null 2>&1 || true
+    ;;
+esac
+exit 0

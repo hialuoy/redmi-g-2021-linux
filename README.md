@@ -54,12 +54,59 @@ assets/                  CSS、图标
 bitland-mifs-wmi.c       定制驱动源码
 redmi-wmi.c              原版驱动参考
 contrib/                 系统/桌面配置模板
-scripts/                 安装脚本
+scripts/                 源码安装和 .deb 构建脚本
+packaging/               .deb/DKMS 打包文件
 legacy/python-panel/     已归档的旧 Python 面板
 screenshots/             当前 Rust 界面截图
 ```
 
-## 构建要求
+## 安装（推荐：.deb）
+
+适用于 **Ubuntu 26.04 amd64**，不需要安装 Rust、GTK4 开发包或 Python。安装包内含预编译
+的 Rust 面板和顶部栏指示器；驱动源码通过 DKMS 在安装时自动编译。
+
+从 [GitHub Releases](https://github.com/hialuoy/redmi-g-2021-linux/releases) 下载最新
+`.deb`，例如：
+
+```sh
+wget https://github.com/hialuoy/redmi-g-2021-linux/releases/download/v0.1.0/redmi-g-2021-linux_0.1.0-1_amd64.deb
+sudo apt install ./redmi-g-2021-linux_0.1.0-1_amd64.deb
+```
+
+`apt` 会自动安装 `libgtk-4-1`、`dkms`、内核头文件、PPD、pkexec、libnotify 等依赖。
+安装后的效果：
+
+- `/usr/bin/redmi-g-control`：控制面板和性能统计窗口；
+- `/usr/bin/redmi-g-indicator`：顶部栏指示器；
+- `/usr/libexec/redmi-g-2021/`：helper 和通知脚本；
+- `/usr/src/bitland-mifs-wmi-0.1.0/`：DKMS 驱动源码；
+- `/etc/xdg/autostart/`：所有用户的桌面自启动；
+- `power-profiles-daemon` 自动绑定。
+
+安装完成后**注销并重新登录**（或重启），顶部栏会出现“极速/均衡/节能”指示器。
+驱动会在安装时针对当前及已安装的内核构建，并在以后安装新内核时由 DKMS 的
+kernel postinst 钩子自动重建。
+
+检查驱动和 PPD：
+
+```sh
+cat /sys/firmware/acpi/platform_profile
+powerprofilesctl get
+dkms status
+```
+
+### 卸载 .deb
+
+```sh
+sudo apt purge redmi-g-2021-linux
+```
+
+注销后，系统级自启动、顶部栏、helper 和 DKMS 模块会一起移除；`purge` 同时删除
+`/etc` 下的配置。若还需要保留手动源码安装的配置，参考下面的完整卸载章节。
+
+## 源码构建与安装（开发）
+
+### 构建要求
 
 - Ubuntu 24.04+（当前测试环境为 26.04.1，内核 `7.0.0-43-generic`）
 - Rust 1.92+（`rustup` 即可）
@@ -75,7 +122,7 @@ sudo apt install libgtk-4-dev pkg-config linux-headers-$(uname -r) \
     power-profiles-daemon libnotify-bin
 ```
 
-## 构建
+### 构建
 
 ```sh
 cargo build --release
@@ -88,15 +135,22 @@ cargo build --release -p redmi-g-control -p redmi-g-indicator
 - `target/release/redmi-g-control`
 - `target/release/redmi-g-indicator`
 
+构建 `.deb`：
+
+```sh
+sh scripts/build-deb.sh
+# -> dist/redmi-g-2021-linux_<version>-1_amd64.deb
+```
+
 驱动模块（需要内核头文件）：
 
 ```sh
 make -C /lib/modules/$(uname -r)/build M=$PWD modules
 ```
 
-## 安装
+### 源码安装
 
-### 1. 驱动与 PPD 集成（需要 root）
+#### 1. 驱动与 PPD 集成（需要 root）
 
 从桌面用户执行（脚本会读取 `SUDO_USER` 生成 polkit 规则）：
 
@@ -112,16 +166,7 @@ sudo sh scripts/install-driver.sh
 - 安装可选 helper 和只允许当前桌面用户调用它的 polkit 规则；
 - 加载定制模块。
 
-检查：
-
-```sh
-cat /sys/firmware/acpi/platform_profile
-cat /sys/firmware/acpi/platform_profile_choices
-powerprofilesctl get
-lsmod | grep bitland_mifs_wmi
-```
-
-### 2. 控制面板、顶部栏、自启动
+#### 2. 控制面板、顶部栏、自启动
 
 ```sh
 sh scripts/install-ui.sh
@@ -217,7 +262,13 @@ journalctl --user -u redmi-profile-notify.service
 
 ## 卸载 / 回滚
 
-### 临时回到原版驱动（只影响当前开机）
+### .deb
+
+```sh
+sudo apt purge redmi-g-2021-linux
+```
+
+### 源码安装：临时回到原版驱动（只影响当前开机）
 
 ```sh
 sudo sh ./revert.sh
@@ -225,7 +276,7 @@ sudo sh ./revert.sh
 
 持久化配置仍在，重启后定制模块会重新加载。
 
-### 完整卸载
+### 源码安装：完整卸载
 
 先通过顶部栏菜单“退出控制程序”，然后：
 
@@ -282,7 +333,7 @@ sudo rm -f /usr/local/libexec/redmi-profile-helper \
 - 仅在 TM2037 上验证；其他 Redmi G/Redmi Book 型号可能需要不同的模式映射。
 - 风扇/温度/功耗遥测来自 `nvidia-smi` 与 hwmon，依赖 NVIDIA 驱动。
 - Fn+K 没有 OSD，只发送桌面通知。
-- helper 路径固定为 `/usr/local/libexec/redmi-profile-helper`。
+- helper 路径：源码安装为 `/usr/local/libexec/redmi-profile-helper`，.deb 安装为 `/usr/libexec/redmi-g-2021/redmi-profile-helper`。
 
 ## 致谢 / 许可证
 

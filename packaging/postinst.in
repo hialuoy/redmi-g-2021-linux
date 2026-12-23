@@ -1,0 +1,39 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+set -e
+
+VERSION="@VERSION@"
+KVER="$(uname -r)"
+
+case "$1" in
+configure)
+    if command -v dkms >/dev/null 2>&1; then
+        dkms add -m bitland-mifs-wmi -v "$VERSION" >/dev/null 2>&1 || true
+        for kdir in /lib/modules/*/build; do
+            [ -d "$kdir" ] || continue
+            kver=$(basename "$(dirname "$kdir")")
+            if dkms build -m bitland-mifs-wmi -v "$VERSION" -k "$kver" \
+                >/dev/null 2>&1; then
+                dkms install -m bitland-mifs-wmi -v "$VERSION" -k "$kver" \
+                    >/dev/null 2>&1 || true
+            elif [ "$kver" = "$KVER" ]; then
+                echo "redmi-g-2021-linux: DKMS build failed for $KVER." >&2
+                echo "Install the matching linux-headers-$KVER package, then run:" >&2
+                echo "  sudo dkms install -m bitland-mifs-wmi -v $VERSION -k $KVER" >&2
+            fi
+        done
+    fi
+
+    depmod -a >/dev/null 2>&1 || true
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    udevadm control --reload-rules >/dev/null 2>&1 || true
+    modprobe -r redmi_wmi >/dev/null 2>&1 || true
+    modprobe -r bitland_mifs_wmi >/dev/null 2>&1 || true
+    modprobe bitland_mifs_wmi >/dev/null 2>&1 || true
+    systemctl --global enable redmi-profile-notify.service \
+        >/dev/null 2>&1 || true
+    update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+    gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
+    ;;
+esac
+exit 0

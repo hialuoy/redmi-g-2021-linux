@@ -9,7 +9,8 @@ use std::time::Duration;
 use crate::modes::Mode;
 
 pub const PROFILE_FILE: &str = "/sys/firmware/acpi/platform_profile";
-pub const HELPER: &str = "/usr/local/libexec/redmi-profile-helper";
+pub const HELPER_PACKAGE: &str = "/usr/libexec/redmi-g-2021/redmi-profile-helper";
+pub const HELPER_LOCAL: &str = "/usr/local/libexec/redmi-profile-helper";
 pub const MODPROBE: &str = "/usr/sbin/modprobe";
 
 /// Return the raw string in `/sys/firmware/acpi/platform_profile`.
@@ -281,8 +282,13 @@ pub fn set_profile(mode: Mode) -> Result<(), String> {
         std::thread::sleep(Duration::from_millis(100));
     }
 
+    let helper = if Path::new(HELPER_PACKAGE).exists() {
+        HELPER_PACKAGE
+    } else {
+        HELPER_LOCAL
+    };
     let output = Command::new("pkexec")
-        .args([HELPER, "set", mode.profile()])
+        .args([helper, "set", mode.profile()])
         .output()
         .map_err(|error| format!("无法执行 pkexec: {error}"))?;
 

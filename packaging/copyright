@@ -1,0 +1,13 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: redmi-g-2021-linux
+Source: https://github.com/hialuoy/redmi-g-2021-linux
+
+Files: *
+Copyright: 2026 Aluoy
+ 2026 Mingyou Chen (bitland-mifs-wmi upstream)
+License: GPL-2.0-or-later
+
+Files: usr/src/bitland-mifs-wmi-*/bitland-mifs-wmi.c
+Copyright: 2026 Mingyou Chen
+ 2026 Aluoy
+License: GPL-2.0-or-later

@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+/* Allow any local active desktop user to switch the three allowed Redmi G
+ * performance modes through the narrowly scoped helper. The helper only
+ * accepts the three fixed mode names; the GUI normally uses PPD instead. */
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.policykit.exec" &&
+        action.lookup("program") == "/usr/libexec/redmi-g-2021/redmi-profile-helper" &&
+        subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});
