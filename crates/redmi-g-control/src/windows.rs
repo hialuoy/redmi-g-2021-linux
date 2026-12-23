@@ -157,6 +157,7 @@ impl MainUi {
             .build();
         window.set_size_request(640, 300);
         window.set_decorated(false);
+        window.set_icon_name(Some("redmi-g-control"));
         window.add_css_class("redmi-window");
 
         let header = Box::new(Orientation::Horizontal, 12);
@@ -481,6 +482,7 @@ impl StatsUi {
             .build();
         window.set_size_request(900, 480);
         window.set_decorated(false);
+        window.set_icon_name(Some("redmi-g-control"));
         window.add_css_class("redmi-window");
 
         let header = Box::new(Orientation::Horizontal, 12);

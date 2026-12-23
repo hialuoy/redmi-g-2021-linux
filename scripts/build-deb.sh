@@ -7,7 +7,7 @@ set -eu
 PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 VERSION=$(awk -F'"' '/^version = /{print $2; exit}' "$PROJECT_DIR/Cargo.toml")
 PKG=redmi-g-2021-linux
-PKG_VERSION="$VERSION-3"
+PKG_VERSION="$VERSION-5"
 ARCH=$(dpkg --print-architecture)
 DIST="$PROJECT_DIR/dist"
 STAGE=$(mktemp -d)
@@ -42,7 +42,7 @@ render() {
 }
 
 render "$PROJECT_DIR/contrib/redmi-g-control.desktop.in" \
-    "$STAGE/usr/share/applications/redmi-g-control.desktop"
+    "$STAGE/usr/share/applications/io.github.hialuoy.RedmiGControl.desktop"
 render "$PROJECT_DIR/contrib/redmi-g-control-autostart.desktop.in" \
     "$STAGE/etc/xdg/autostart/redmi-g-control.desktop"
 render "$PROJECT_DIR/contrib/redmi-g-indicator-autostart.desktop.in" \

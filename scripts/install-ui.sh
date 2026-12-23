@@ -29,7 +29,7 @@ install -Dm644 "$PROJECT_DIR/assets/icons/redmi-g-control.svg" \
 install -d "$APPDIR" "$AUTOSTART" "$UNITDIR"
 sed -e "s|@BINDIR@|$BINDIR|g" \
     "$PROJECT_DIR/contrib/redmi-g-control.desktop.in" \
-    > "$APPDIR/redmi-g-control.desktop"
+    > "$APPDIR/io.github.hialuoy.RedmiGControl.desktop"
 sed -e "s|@BINDIR@|$BINDIR|g" \
     "$PROJECT_DIR/contrib/redmi-g-control-autostart.desktop.in" \
     > "$AUTOSTART/redmi-g-control.desktop"
@@ -39,7 +39,8 @@ sed -e "s|@BINDIR@|$BINDIR|g" \
 sed -e "s|@PROJECT_DIR@|$PROJECT_DIR|g" \
     "$PROJECT_DIR/contrib/redmi-profile-notify.service.in" \
     > "$UNITDIR/redmi-profile-notify.service"
-chmod 644 "$APPDIR/redmi-g-control.desktop" \
+rm -f "$APPDIR/redmi-g-control.desktop"
+chmod 644 "$APPDIR/io.github.hialuoy.RedmiGControl.desktop" \
     "$AUTOSTART/redmi-g-control.desktop" \
     "$AUTOSTART/redmi-g-indicator.desktop" \
     "$UNITDIR/redmi-profile-notify.service"
