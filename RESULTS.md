@@ -85,7 +85,7 @@ gdbus call --session --dest io.github.hialuoy.RedmiGControl \
 ## .deb / DKMS 安装验证
 
 - 构建命令：`sh scripts/build-deb.sh`；产物
-  `dist/redmi-g-2021-linux_0.1.0-2_amd64.deb`。
+  `dist/redmi-g-2021-linux_0.1.0-3_amd64.deb`。
 - 包内提供预编译 Rust 二进制、系统级启动器/自启动、helper、通知服务、
   系统配置和 DKMS 驱动源码；安装时不需要 Rust、GTK 开发包或 Python。
 - 在当前 Ubuntu 26.04 系统上实际安装验证：
@@ -98,6 +98,7 @@ gdbus call --session --dest io.github.hialuoy.RedmiGControl \
   - helper 路径为 `/usr/libexec/redmi-g-2021/redmi-profile-helper`，
     Rust 核心同时兼容旧的 `/usr/local/libexec/redmi-profile-helper`。
 - 卸载测试发现 0.1.0-1 在 purge 后留下 DKMS 残留：`dkms remove` 放在 postrm 时源码目录已被 dpkg 删除。已将 DKMS 移除移到 prerm，0.1.0-2 卸载后 `dkms status` 为空、模块和 `/var/lib/dkms` 均已清理。
+- 顶部栏指示器生命周期修复：面板启动/激活时会自动拉起缺失的 `redmi-g-indicator`；指示器使用运行时锁保证单实例。此前 `Application.hold()` 在 GApplication 注册前调用，导致从应用菜单重复点击面板会残留多个无窗口进程，已改为仅在主实例首次激活时持有。
 - 当前系统已从手工安装迁移到 .deb；原先的用户级 `~/.local/bin`、
   `~/.config/autostart`、`~/.config/systemd/user` 和 `/usr/local` helper
   已移除，Python 面板不在运行路径中。

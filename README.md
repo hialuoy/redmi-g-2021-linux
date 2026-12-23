@@ -40,7 +40,8 @@
   - 显示模式色图标和“极速/均衡/节能”标签；
   - 菜单切换模式、打开性能统计、打开控制面板、退出控制程序；
   - 使用 `ksni` 实现 StatusNotifierItem + DBusMenu，带 Ayatana 标签扩展。
-- 开机自动启动后台面板和顶部栏指示器。
+- 开机自动启动后台面板和顶部栏指示器；面板启动时会自动拉起缺失的指示器，指示器带单实例锁，重复启动不会多开。
+- 顶部栏菜单“退出控制程序”会退出面板和指示器；重新打开面板会自动恢复顶部栏指示器。
 - 驱动持久化安装：模块自动加载、原版 `redmi_wmi` 被屏蔽、PPD 在
   `platform_profile` 设备出现时自动重新绑定。
 
@@ -69,8 +70,8 @@ screenshots/             当前 Rust 界面截图
 `.deb`，例如：
 
 ```sh
-wget https://github.com/hialuoy/redmi-g-2021-linux/releases/download/v0.1.1/redmi-g-2021-linux_0.1.0-2_amd64.deb
-sudo apt install ./redmi-g-2021-linux_0.1.0-2_amd64.deb
+wget https://github.com/hialuoy/redmi-g-2021-linux/releases/download/v0.1.2/redmi-g-2021-linux_0.1.0-3_amd64.deb
+sudo apt install ./redmi-g-2021-linux_0.1.0-3_amd64.deb
 ```
 
 `apt` 会自动安装 `libgtk-4-1`、`dkms`、内核头文件、PPD、pkexec、libnotify 等依赖。

@@ -2,6 +2,9 @@
 //! Ubuntu/GNOME top-bar indicator for the Redmi G 2021 performance modes.
 
 use std::collections::HashMap;
+use std::fs::{File, OpenOptions};
+use std::os::unix::fs::MetadataExt;
+use std::path::PathBuf;
 use std::process::Command;
 use std::sync::LazyLock;
 use std::time::Duration;
@@ -41,6 +44,27 @@ static PERFORMANCE_ICON: LazyLock<Icon> = LazyLock::new(|| decode_icon(ICON_PERF
 static BALANCED_ICON: LazyLock<Icon> = LazyLock::new(|| decode_icon(ICON_BALANCED));
 static LOW_POWER_ICON: LazyLock<Icon> = LazyLock::new(|| decode_icon(ICON_LOW_POWER));
 static OFFLINE_ICON: LazyLock<Icon> = LazyLock::new(|| decode_icon(ICON_OFFLINE));
+
+fn acquire_single_instance() -> Option<File> {
+    let dir = std::env::var_os("XDG_RUNTIME_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("/tmp"));
+    let uid = std::fs::metadata("/proc/self").ok()?.uid();
+    let path = if dir.as_path() == std::path::Path::new("/tmp") {
+        dir.join(format!("redmi-g-indicator-{uid}.lock"))
+    } else {
+        dir.join("redmi-g-indicator.lock")
+    };
+    let file = OpenOptions::new()
+        .create(true)
+        .truncate(false)
+        .read(true)
+        .write(true)
+        .open(path)
+        .ok()?;
+    file.try_lock().ok()?;
+    Some(file)
+}
 
 fn panel_binary() -> std::path::PathBuf {
     if let Ok(exe) = std::env::current_exe() {
@@ -260,6 +284,10 @@ impl Tray for RedmiTray {
 }
 
 fn main() {
+    let _single_instance = match acquire_single_instance() {
+        Some(lock) => lock,
+        None => return,
+    };
     let tray = RedmiTray {
         current: read_mode(),
     };

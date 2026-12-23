@@ -21,6 +21,7 @@ struct AppState {
     stats: StatsSlot,
     hidden_first: Cell<bool>,
     css_loaded: Cell<bool>,
+    hold: RefCell<Option<gio::ApplicationHoldGuard>>,
 }
 
 impl AppState {
@@ -30,6 +31,7 @@ impl AppState {
             stats: Rc::new(RefCell::new(None)),
             hidden_first: Cell::new(hidden),
             css_loaded: Cell::new(false),
+            hold: RefCell::new(None),
         })
     }
 
@@ -47,6 +49,15 @@ impl AppState {
             );
         }
     }
+}
+
+fn ensure_indicator() {
+    let path = std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(|dir| dir.join("redmi-g-indicator")))
+        .filter(|path| path.exists())
+        .unwrap_or_else(|| std::path::PathBuf::from("redmi-g-indicator"));
+    let _ = std::process::Command::new(path).spawn();
 }
 
 fn format_power(value: Option<f64>) -> String {
@@ -147,6 +158,11 @@ fn run_app(hidden: bool) -> glib::ExitCode {
         let state = Rc::clone(&state);
         app.connect_activate(move |app| {
             state.load_css();
+            if state.hold.borrow().is_none() {
+                let guard = app.hold();
+                state.hold.replace(Some(guard));
+            }
+            ensure_indicator();
             if state.main.borrow().is_none() {
                 let ui = MainUi::new(app, Rc::clone(&state.stats));
                 state.main.replace(Some(ui));
@@ -159,7 +175,6 @@ fn run_app(hidden: bool) -> glib::ExitCode {
         });
     }
 
-    let _hold = app.hold();
     app.run_with_args(&["redmi-g-control"])
 }
 
