@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Build and install the custom driver, boot-time module selection and PPD
 # rebind integration. Run from the project directory with sudo:
 #   sudo sh scripts/install-driver.sh

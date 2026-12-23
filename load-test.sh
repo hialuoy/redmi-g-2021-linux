@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Manual loader for the Redmi G 2021 performance-mode driver (current boot).
 # Run with sudo:
 #   sudo sh ./load-test.sh [ops_mode=auto|bitland|redmi-g|redmi-g-2021|redmi-book]

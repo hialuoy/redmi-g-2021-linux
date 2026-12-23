@@ -9,7 +9,7 @@ members = [
 [workspace.package]
 version = "1.0.0"
 edition = "2021"
-license = "GPL-2.0-or-later"
+license = "LicenseRef-MITNC-1.0"
 authors = ["Aluoy"]
 repository = "https://github.com/hialuoy/redmi-g-2021-linux"
 rust-version = "1.92"

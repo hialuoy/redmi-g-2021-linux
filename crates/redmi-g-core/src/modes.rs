@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 //! The three EC/platform-profile modes used by this Redmi G 2021 board.
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]

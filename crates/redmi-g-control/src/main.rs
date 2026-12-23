@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 //! GTK4 control panel for Redmi G 2021 performance modes.
 
 mod widgets;

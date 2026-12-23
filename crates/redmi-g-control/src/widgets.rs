@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 //! Custom Cairo-drawn charts and the animated mode background.
 
 use std::cell::RefCell;

@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Privileged helper for the Redmi G performance control GUI.
 # Only accepts the three platform profile names and writes the fixed sysfs
 # platform_profile file.  The GUI reaches it through pkexec; a narrow

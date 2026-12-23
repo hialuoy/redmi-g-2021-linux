@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Build a self-contained Ubuntu amd64 .deb with prebuilt Rust binaries and a
 # DKMS source tree for the kernel module.
 set -eu
@@ -80,6 +80,8 @@ install -Dm644 "$PROJECT_DIR/README.md" \
     "$STAGE/usr/share/doc/$PKG/README.md"
 install -Dm644 "$PROJECT_DIR/LICENSE" \
     "$STAGE/usr/share/doc/$PKG/LICENSE"
+install -Dm644 "$PROJECT_DIR/COPYING.GPL-2.0-or-later" \
+    "$STAGE/usr/share/doc/$PKG/COPYING.GPL-2.0-or-later"
 install -Dm644 "$PROJECT_DIR/packaging/copyright" \
     "$STAGE/usr/share/doc/$PKG/copyright"
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Build and install the Rust control panel, top-bar indicator, launcher,
 # autostart entries and desktop notification service for the current user.
 set -eu

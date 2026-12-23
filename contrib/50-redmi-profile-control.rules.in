@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 /* Allow the local Redmi G control UI to write platform_profile through the
  * narrowly scoped redmi-profile-helper. The load-driver action is intentionally
  * not covered: loading the unsigned module requires explicit admin auth.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 /* Allow any local active desktop user to switch the three allowed Redmi G
  * performance modes through the narrowly scoped helper. The helper only
  * accepts the three fixed mode names; the GUI normally uses PPD instead. */

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Show a desktop notification when the Redmi G platform profile changes
 # (Fn+K / bitland-mifs-wmi).  Runs as a user systemd service.
 

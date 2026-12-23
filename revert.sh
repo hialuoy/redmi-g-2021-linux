@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Temporarily roll back the experimental Redmi G 2021 driver for this boot and
 # restore the stock redmi_wmi driver. Persistent configuration remains, so the
 # experimental driver returns after a reboot. For a full uninstall, follow the

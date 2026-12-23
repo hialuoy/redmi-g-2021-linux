@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 //! Ubuntu/GNOME top-bar indicator for the Redmi G 2021 performance modes.
 
 use std::collections::HashMap;

@@ -340,9 +340,29 @@ sudo rm -f /usr/local/libexec/redmi-profile-helper \
 ## 致谢 / 许可证
 
 - `bitland-mifs-wmi` 来自上游 Bitland MIFS 驱动，原始代码
-  Copyright (C) 2026 Mingyou Chen，GPL-2.0-or-later；本仓库包含针对
+  Copyright (C) 2026 Mingyou Chen，**GPL-2.0-or-later**；本仓库包含针对
   Redmi G 2021 的模式编码、SET 应答、Fn+K 与风扇事件处理修改。
-- `redmi-wmi.c` 为原版参考驱动，GPL-2.0。
+- `redmi-wmi.c` 为原版参考驱动，**GPL-2.0**。
 - Rust 使用 gtk-rs、ksni、zbus、image 等开源 crates。
 
-本项目以 **GPL-2.0-or-later** 发布，完整许可证见 [LICENSE](LICENSE)。
+### 本项目原创部分
+
+Rust 控制面板/顶部栏/核心、脚本、打包文件、文档和资源采用
+**MIT + NO CLAUDE License (MITNC-1.0)**，即 MIT 条款加上针对
+Anthropic, PBC 及其关联方和 Claude 等系统的排除条款。完整文本见
+[LICENSE](LICENSE)。
+
+**MITNC-1.0 不是 OSI 开源许可，也不是 FSF 自由软件许可**；它属于
+source-available 许可，因为开源定义不允许针对特定主体施加限制。
+MITNC 许可的文本来源：<https://github.com/the-shop/mitnc>。
+
+### 内核驱动部分
+
+`bitland-mifs-wmi.c` 及 `redmi-wmi.c` 来自 GPL 上游，必须继续以
+GPL-2.0-or-later / GPL-2.0 分发。本仓库不能把上游 GPL 代码改成带
+“禁止 Claude”限制的许可，因此 **No Claude 条款不适用于这些 GPL 驱动文件**，
+整个仓库/安装包也不是单一的 OSI 开源许可证。GPL 文本见
+[COPYING.GPL-2.0-or-later](COPYING.GPL-2.0-or-later)。
+
+已有的 GPL 版本副本仍可依 GPL 使用；当前版本的新许可只适用于本项目
+原创代码的新分发。

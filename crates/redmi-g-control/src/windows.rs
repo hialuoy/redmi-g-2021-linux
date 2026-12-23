@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 //! Main control window and the separate performance-statistics window.
 
 use std::cell::{Cell, RefCell};
