@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Redmi G 性能控制
+Comment=后台运行 Redmi G 性能模式控制程序
+Exec=@BINDIR@/redmi-g-control --hidden
+Icon=redmi-g-control
+Terminal=false
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

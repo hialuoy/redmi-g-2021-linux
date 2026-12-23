@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Redmi G 性能控制
+Comment=切换 Redmi G 2021 的 EC 性能模式并查看性能统计
+Exec=@BINDIR@/redmi-g-control
+Icon=redmi-g-control
+Terminal=false
+Categories=Settings;System;
+StartupNotify=true

@@ -1,0 +1,18 @@
+[package]
+name = "redmi-g-control"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "GTK4 control panel for Redmi G 2021 performance modes"
+default-run = "redmi-g-control"
+
+[[bin]]
+name = "redmi-g-control"
+path = "src/main.rs"
+
+[dependencies]
+redmi-g-core = { path = "../redmi-g-core" }
+gtk4.workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "redmi-g-indicator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Top-bar indicator for Redmi G 2021 performance modes"
+
+[[bin]]
+name = "redmi-g-indicator"
+path = "src/main.rs"
+
+[dependencies]
+redmi-g-core = { path = "../redmi-g-core" }
+ksni.workspace = true
+image.workspace = true
+zbus.workspace = true

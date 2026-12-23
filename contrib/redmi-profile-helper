@@ -1,0 +1,31 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Privileged helper for the Redmi G performance control GUI.
+# Only accepts the three platform profile names and writes the fixed sysfs
+# platform_profile file.  The GUI reaches it through pkexec; a narrow
+# polkit rule allows the local user to run only this program.
+
+set -eu
+
+PROFILE=/sys/firmware/acpi/platform_profile
+
+case "${1:-}" in
+    set)
+        case "${2:-}" in
+            low-power|balanced|performance)
+                printf '%s\n' "$2" > "$PROFILE"
+                ;;
+            *)
+                echo "invalid profile: ${2:-}" >&2
+                exit 2
+                ;;
+        esac
+        ;;
+    get)
+        cat "$PROFILE"
+        ;;
+    *)
+        echo "usage: $0 set <low-power|balanced|performance> | get" >&2
+        exit 2
+        ;;
+esac

@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+/* Allow the local Redmi G control UI to write platform_profile through the
+ * narrowly scoped redmi-profile-helper. The load-driver action is intentionally
+ * not covered: loading the unsigned module requires explicit admin auth.
+ * Install with @USER@ replaced by the desktop user. */
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.policykit.exec" &&
+        action.lookup("program") == "/usr/local/libexec/redmi-profile-helper" &&
+        subject.user == "@USER@" &&
+        subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});

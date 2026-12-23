@@ -1,0 +1,10 @@
+[Unit]
+Description=Restart power-profiles-daemon to bind the Redmi platform_profile
+After=power-profiles-daemon.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl restart power-profiles-daemon.service
+
+[Install]
+WantedBy=multi-user.target

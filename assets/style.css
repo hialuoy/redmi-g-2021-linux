@@ -1,0 +1,283 @@
+
+@define-color bg #060a10;
+@define-color panel #0d141e;
+@define-color line rgba(255,255,255,0.065);
+@define-color text #e8f3ff;
+@define-color muted #7f93aa;
+@define-color cyan #18e0ff;
+@define-color violet #7c5cff;
+@define-color green #2fe6a8;
+
+window.redmi-window {
+    background-color: transparent;
+    background-image: none;
+    color: @text;
+}
+
+.app-root {
+    background-color: transparent;
+    border-radius: 15px;
+}
+
+.app-header {
+    background-color: transparent;
+    padding: 10px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.window-control {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 8px;
+    padding: 6px;
+    color: @muted;
+}
+
+.window-control:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: @text;
+}
+
+.window-control.close-button:hover {
+    background-color: rgba(255, 77, 109, 0.22);
+    color: #ff8fa3;
+}
+
+.logo {
+    background-image: linear-gradient(145deg, #18e0ff, #7c5cff);
+    color: #031018;
+    font-size: 24px;
+    font-weight: 900;
+    border-radius: 13px;
+    padding: 4px;
+}
+
+.brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: @text;
+    transition: color 320ms ease;
+}
+
+.root-performance .brand-title {
+    color: #ff6a3d;
+}
+
+.root-balanced .brand-title {
+    color: #18e0ff;
+}
+
+.root-low-power .brand-title {
+    color: #2fe6a8;
+}
+
+.root-performance .logo {
+    background-image: linear-gradient(145deg, #ffc2ac, #ff6a3d);
+}
+
+.root-balanced .logo {
+    background-image: linear-gradient(145deg, #a8f2ff, #18e0ff);
+}
+
+.root-low-power .logo {
+    background-image: linear-gradient(145deg, #b5ffe8, #2fe6a8);
+}
+
+.root-performance .hero-card {
+    background-image: linear-gradient(135deg, rgba(255, 106, 61, 0.16), rgba(255, 106, 61, 0.015));
+}
+
+.root-balanced .hero-card {
+    background-image: linear-gradient(135deg, rgba(24, 224, 255, 0.12), rgba(124, 92, 255, 0.03));
+}
+
+.root-low-power .hero-card {
+    background-image: linear-gradient(135deg, rgba(47, 230, 168, 0.12), rgba(47, 230, 168, 0.015));
+}
+
+.icon-button {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 10px;
+    padding: 8px;
+    color: @muted;
+}
+
+.icon-button:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: @text;
+}
+
+.text-button {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 10px;
+    padding: 6px 10px;
+    color: @muted;
+    font-size: 12px;
+}
+
+.text-button:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: @text;
+}
+
+.hero-card {
+    background-color: @panel;
+    background-image: linear-gradient(135deg, rgba(24, 224, 255, 0.075), rgba(124, 92, 255, 0.035));
+    border: 1px solid rgba(24, 224, 255, 0.16);
+    border-radius: 18px;
+    padding: 16px;
+}
+
+.chart-name {
+    font-size: 9px;
+    color: @muted;
+}
+
+.chart-value {
+    font-family: "DejaVu Sans Mono";
+    font-size: 9px;
+    color: @text;
+}
+
+.hero-card.hero-performance {
+    border-color: rgba(255, 106, 61, 0.55);
+    box-shadow: 0 0 38px rgba(255, 106, 61, 0.14);
+}
+
+.hero-card.hero-balanced {
+    border-color: rgba(24, 224, 255, 0.50);
+    box-shadow: 0 0 34px rgba(24, 224, 255, 0.12);
+}
+
+.hero-card.hero-low-power {
+    border-color: rgba(47, 230, 168, 0.45);
+    box-shadow: 0 0 32px rgba(47, 230, 168, 0.10);
+}
+
+.hero-icon {
+    color: @cyan;
+}
+
+.mode-big {
+    font-size: 34px;
+    font-weight: 900;
+    color: @text;
+}
+
+.hero-performance .hero-icon,
+.hero-performance .mode-big {
+    color: #ff6a3d;
+}
+
+.hero-balanced .hero-icon,
+.hero-balanced .mode-big {
+    color: #18e0ff;
+}
+
+.hero-low-power .hero-icon,
+.hero-low-power .mode-big {
+    color: #2fe6a8;
+}
+
+.mode-card {
+    background-color: #0a111a;
+    background-image: none;
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 14px;
+    padding: 8px 10px;
+    box-shadow: none;
+    color: #cfe0f5;
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.mode-card.mode-performance {
+    color: #ff6a3d;
+}
+
+.mode-card.mode-balanced {
+    color: #18e0ff;
+}
+
+.mode-card.mode-low-power {
+    color: #2fe6a8;
+}
+
+.mode-card.mode-performance .mode-title {
+    color: #ff6a3d;
+}
+
+.mode-card.mode-balanced .mode-title {
+    color: #18e0ff;
+}
+
+.mode-card.mode-low-power .mode-title {
+    color: #2fe6a8;
+}
+
+.mode-card.mode-performance:hover {
+    border-color: rgba(255, 106, 61, 0.45);
+    background-color: #1a1110;
+}
+
+.mode-card.mode-balanced:hover {
+    border-color: rgba(24, 224, 255, 0.38);
+    background-color: #0d1722;
+}
+
+.mode-card.mode-low-power:hover {
+    border-color: rgba(47, 230, 168, 0.40);
+    background-color: #0c1917;
+}
+
+.mode-card.mode-performance.active {
+    background-image: linear-gradient(135deg, rgba(255, 106, 61, 0.24), rgba(255, 106, 61, 0.06));
+    border-color: #ff6a3d;
+    box-shadow: 0 0 22px rgba(255, 106, 61, 0.16);
+}
+
+.mode-card.mode-balanced.active {
+    background-image: linear-gradient(135deg, rgba(24, 224, 255, 0.18), rgba(24, 224, 255, 0.05));
+    border-color: #18e0ff;
+    box-shadow: 0 0 22px rgba(24, 224, 255, 0.14);
+}
+
+.mode-card.mode-low-power.active {
+    background-image: linear-gradient(135deg, rgba(47, 230, 168, 0.18), rgba(47, 230, 168, 0.05));
+    border-color: #2fe6a8;
+    box-shadow: 0 0 22px rgba(47, 230, 168, 0.14);
+}
+
+.mode-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: @text;
+}
+
+.load-button {
+    background-image: linear-gradient(135deg, #18e0ff, #7c5cff);
+    color: #031018;
+    border: none;
+    border-radius: 11px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: none;
+}
+
+.load-button:hover {
+    background-image: linear-gradient(135deg, #4ae8ff, #967cff);
+}
+
+.status {
+    font-family: "DejaVu Sans Mono";
+    font-size: 9px;
+    color: @muted;
+}

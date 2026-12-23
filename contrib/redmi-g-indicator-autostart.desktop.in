@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Redmi G 顶栏指示器
+Comment=在 Ubuntu 顶部栏显示并切换 Redmi G 性能模式
+Exec=@BINDIR@/redmi-g-indicator
+Icon=redmi-g-control
+Terminal=false
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

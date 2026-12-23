@@ -1,0 +1,14 @@
+[Unit]
+Description=Redmi G platform profile desktop notifications
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=@PROJECT_DIR@/profile-notify.sh
+Restart=always
+RestartSec=2
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/%U/bus
+Environment=XDG_RUNTIME_DIR=/run/user/%U
+
+[Install]
+WantedBy=default.target

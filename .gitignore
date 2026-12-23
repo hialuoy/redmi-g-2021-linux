@@ -1,0 +1,13 @@
+/target/
+*.ko
+*.o
+*.mod
+*.mod.c
+*.cmd
+Module.symvers
+modules.order
+__pycache__/
+*.pyc
+*.log
+*.pid
+.DS_Store

@@ -1,0 +1,5 @@
+# Restart power-profiles-daemon once whenever the Redmi platform-profile
+# device is created by the experimental bitland-mifs-wmi module.  Using
+# ACTION=="add" avoids the retrigger loop a PathExists path unit caused when
+# PPD wrote the platform profile.
+ACTION=="add", SUBSYSTEM=="platform-profile", TAG+="systemd", ENV{SYSTEMD_WANTS}="redmi-ppd-rebind.service"
