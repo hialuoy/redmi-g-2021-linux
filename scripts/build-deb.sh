@@ -7,7 +7,7 @@ set -eu
 PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 VERSION=$(awk -F'"' '/^version = /{print $2; exit}' "$PROJECT_DIR/Cargo.toml")
 PKG=redmi-g-2021-linux
-PKG_VERSION="$VERSION-5"
+PKG_VERSION="$VERSION-6"
 ARCH=$(dpkg --print-architecture)
 DIST="$PROJECT_DIR/dist"
 STAGE=$(mktemp -d)

@@ -70,8 +70,8 @@ screenshots/             当前 Rust 界面截图
 `.deb`，例如：
 
 ```sh
-wget https://github.com/hialuoy/redmi-g-2021-linux/releases/download/v0.1.3/redmi-g-2021-linux_0.1.0-5_amd64.deb
-sudo apt install ./redmi-g-2021-linux_0.1.0-5_amd64.deb
+wget https://github.com/hialuoy/redmi-g-2021-linux/releases/download/v0.1.4/redmi-g-2021-linux_0.1.0-6_amd64.deb
+sudo apt install ./redmi-g-2021-linux_0.1.0-6_amd64.deb
 ```
 
 `apt` 会自动安装 `libgtk-4-1`、`dkms`、内核头文件、PPD、pkexec、libnotify 等依赖。
@@ -320,7 +320,8 @@ sudo rm -f /usr/local/libexec/redmi-profile-helper \
 - **顶部栏**：使用 `ksni`（StatusNotifierItem）而不是 GNOME Shell 扩展，
   因此在 GNOME Shell 当前会话不重新扫描新扩展时也能工作；`ksni` 的
   `ayatana` 特性提供标签，图标以 ARGB32 pixmap 内嵌。
-- **应用 ID**：`io.github.hialuoy.RedmiGControl`。
+- **应用 ID**：`io.github.hialuoy.RedmiGControl`；Dock 使用 `io.github.hialuoy.RedmiGControl.desktop` 关联图标。
+- **内存**：面板默认使用 Cairo 软件渲染（`GSK_RENDERER=cairo`），640×300 可见窗口约 65 MB RSS，GL 渲染约 160 MB；如果更重视 GPU 渲染，可在启动前设置 `GSK_RENDERER=gl`。
 - **旧 Python 面板**保留在 `legacy/python-panel/`，不再由安装脚本使用。
 
 ## 已知限制

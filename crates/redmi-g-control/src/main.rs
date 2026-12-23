@@ -134,6 +134,12 @@ fn parse_args() -> Result<(bool, bool, Option<Mode>), String> {
 }
 
 fn run_app(hidden: bool) -> glib::ExitCode {
+    // Cairo's software renderer keeps a visible 640x300 panel around ~65 MB
+    // RSS instead of ~160 MB with the GL renderer. An explicit GSK_RENDERER
+    // still wins for users who prefer GPU rendering.
+    if std::env::var_os("GSK_RENDERER").is_none() {
+        std::env::set_var("GSK_RENDERER", "cairo");
+    }
     let app = Application::builder().application_id(APP_ID).build();
     let state = AppState::new(hidden);
 
