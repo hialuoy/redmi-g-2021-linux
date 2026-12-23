@@ -69,8 +69,8 @@ screenshots/             当前 Rust 界面截图
 `.deb`，例如：
 
 ```sh
-wget https://github.com/hialuoy/redmi-g-2021-linux/releases/download/v0.1.0/redmi-g-2021-linux_0.1.0-1_amd64.deb
-sudo apt install ./redmi-g-2021-linux_0.1.0-1_amd64.deb
+wget https://github.com/hialuoy/redmi-g-2021-linux/releases/download/v0.1.1/redmi-g-2021-linux_0.1.0-2_amd64.deb
+sudo apt install ./redmi-g-2021-linux_0.1.0-2_amd64.deb
 ```
 
 `apt` 会自动安装 `libgtk-4-1`、`dkms`、内核头文件、PPD、pkexec、libnotify 等依赖。
