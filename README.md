@@ -70,8 +70,8 @@ screenshots/             当前 Rust 界面截图
 `.deb`，例如：
 
 ```sh
-wget https://github.com/hialuoy/redmi-g-2021-linux/releases/download/v0.1.4/redmi-g-2021-linux_0.1.0-6_amd64.deb
-sudo apt install ./redmi-g-2021-linux_0.1.0-6_amd64.deb
+wget https://github.com/hialuoy/redmi-g-2021-linux/releases/download/v1.0.0/redmi-g-2021-linux_1.0.0_amd64.deb
+sudo apt install ./redmi-g-2021-linux_1.0.0_amd64.deb
 ```
 
 `apt` 会自动安装 `libgtk-4-1`、`dkms`、内核头文件、PPD、pkexec、libnotify 等依赖。
@@ -80,7 +80,7 @@ sudo apt install ./redmi-g-2021-linux_0.1.0-6_amd64.deb
 - `/usr/bin/redmi-g-control`：控制面板和性能统计窗口；
 - `/usr/bin/redmi-g-indicator`：顶部栏指示器；
 - `/usr/libexec/redmi-g-2021/`：helper 和通知脚本；
-- `/usr/src/bitland-mifs-wmi-0.1.0/`：DKMS 驱动源码；
+- `/usr/src/bitland-mifs-wmi-1.0.0/`：DKMS 驱动源码；
 - `/etc/xdg/autostart/`：所有用户的桌面自启动；
 - `power-profiles-daemon` 自动绑定。
 

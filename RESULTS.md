@@ -85,11 +85,11 @@ gdbus call --session --dest io.github.hialuoy.RedmiGControl \
 ## .deb / DKMS 安装验证
 
 - 构建命令：`sh scripts/build-deb.sh`；产物
-  `dist/redmi-g-2021-linux_0.1.0-6_amd64.deb`。
+  `dist/redmi-g-2021-linux_1.0.0_amd64.deb`。
 - 包内提供预编译 Rust 二进制、系统级启动器/自启动、helper、通知服务、
   系统配置和 DKMS 驱动源码；安装时不需要 Rust、GTK 开发包或 Python。
 - 在当前 Ubuntu 26.04 系统上实际安装验证：
-  - `dkms status` 显示 `bitland-mifs-wmi/0.1.0` 已为
+  - `dkms status` 显示 `bitland-mifs-wmi/1.0.0` 已为
     `7.0.0-42-generic`、`7.0.0-43-generic`、`7.0.0-48-generic` 构建并安装；
   - 当前内核模块已加载，`platform_profile` 和 PPD 都是 `performance`；
   - `/usr/bin/redmi-g-control`、`/usr/bin/redmi-g-indicator` 已启动；
@@ -97,7 +97,7 @@ gdbus call --session --dest io.github.hialuoy.RedmiGControl \
     `/etc/systemd/user/default.target.wants` 全局启用已就位；
   - helper 路径为 `/usr/libexec/redmi-g-2021/redmi-profile-helper`，
     Rust 核心同时兼容旧的 `/usr/local/libexec/redmi-profile-helper`。
-- 卸载测试发现 0.1.0-1 在 purge 后留下 DKMS 残留：`dkms remove` 放在 postrm 时源码目录已被 dpkg 删除。已将 DKMS 移除移到 prerm，0.1.0-2 卸载后 `dkms status` 为空、模块和 `/var/lib/dkms` 均已清理。
+- 早期测试包在 purge 后留下 DKMS 残留：`dkms remove` 放在 postrm 时源码目录已被 dpkg 删除。已将 DKMS 移除移到 prerm，后续包卸载后 `dkms status` 为空、模块和 `/var/lib/dkms` 均已清理。
 - 内存优化：面板默认设置 `GSK_RENDERER=cairo`，可见时 RSS 从约 160 MB 降到约 65 MB；可用 `GSK_RENDERER=gl` 覆盖。
 - Dock 图标修复：Wayland 下 GNOME 用 GApplication ID 关联 `.desktop` 文件。原桌面文件名是 `redmi-g-control.desktop`，与 `io.github.hialuoy.RedmiGControl` 不匹配，因此显示通用齿轮图标。已把桌面文件改名为应用 ID，并增加 `StartupWMClass` 和窗口默认图标。
 - 顶部栏指示器生命周期修复：面板启动/激活时会自动拉起缺失的 `redmi-g-indicator`；指示器使用运行时锁保证单实例。此前 `Application.hold()` 在 GApplication 注册前调用，导致从应用菜单重复点击面板会残留多个无窗口进程，已改为仅在主实例首次激活时持有。
