@@ -26,7 +26,7 @@ fn decode_icon(bytes: &[u8]) -> Icon {
         .expect("embedded tray icon must be valid PNG");
     let (width, height) = image.dimensions();
     let mut data = image.into_rgba8().into_vec();
-    for pixel in data.chunks_exact_mut(4) {
+    for pixel in data.as_chunks_mut::<4>().0 {
         // ksni expects ARGB32 in network byte order.
         pixel.rotate_right(1);
     }
